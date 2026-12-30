@@ -7,6 +7,17 @@ with commercial use for playback, and GPL use for encoding.
 Heavily inspired by [Homebrew](https://github.com/Homebrew/brew) and
 [IINA](https://github.com/iina/iina).
 
+## Changes on top of getmydia's fork
+
+The branch `mydia/bookserver` starts at `v0.7.3-mydia.5` and changes the FFmpeg
+of `video-hdr` only; its releases are the tags `v0.7.3-bookserver.N`.
+
+- It has every decoder, parser, demuxer and bitstream filter `full` has, such as
+  TrueHD, and the filter `bwdif`, which mpv deinterlaces with. Hardware
+  decoding, protocols and the licence stay as they were.
+- iOS decodes 10-bit video to 10 bits: `ffmpeg-fix-ios-hdr-texture.patch`, which
+  turns it into 8-bit BGRA for OpenGL ES, is left out.
+
 ## This fork: the `video-hdr` variant
 
 `getmydia/libmpv-darwin-build` adds one flavor, `hdr`, built for macOS video

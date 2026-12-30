@@ -63,7 +63,13 @@ let
   ''
   + ''
     patch -p1 <${../../../patches/ffmpeg-fix-hls-mp4-seek.patch}
+  ''
+  # This patch decodes 10-bit video to 8-bit BGRA on iOS, for OpenGL ES.
+  # `hdr` draws with Vulkan, which takes 10-bit pictures as they are.
+  + pkgs.lib.optionalString (flavor != flavors.hdr) ''
     patch -p1 <${../../../patches/ffmpeg-fix-ios-hdr-texture.patch}
+  ''
+  + ''
     patch -p1 <${../../../patches/ffmpeg-fix-dash-base-url-escape.patch}
     cd -
 

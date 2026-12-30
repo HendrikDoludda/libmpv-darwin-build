@@ -270,6 +270,17 @@ video_default_vp9_hwaccel_options = [
     '--enable-hwaccel=vp9_videotoolbox',
 ]
 
+# Added for `hdr`: what `full` reads files with, such as TrueHD, and the filter
+# mpv deinterlaces with. Not `--enable-hwaccels`, which would bring
+# vp9_videotoolbox back, nor `--enable-protocols`.
+video_hdr_options = [
+    '--enable-decoders',
+    '--enable-parsers',
+    '--enable-demuxers',
+    '--enable-bsfs',
+    '--enable-filter=bwdif',
+]
+
 audio_full_options = [
     '--enable-decoders',
     '--enable-hwaccels',
@@ -318,14 +329,14 @@ if variant == 'video'
 endif
 
 # components
-# `hdr` ships the same FFmpeg components as `default`; only mpv's video output
-# and the FFmpeg version differ.
 if flavor == 'default' or flavor == 'hdr'
     options += audio_default_options
     if variant == 'video'
         options += video_default_options
         if flavor == 'default'
             options += video_default_vp9_hwaccel_options
+        else
+            options += video_hdr_options
         endif
     endif
 elif flavor == 'full'
